@@ -17,9 +17,9 @@ export const test = base.extend({
     await use({
       createRequests,
 
-      async create() {
+      async create(photoPath) {
         const data = buildAdvertisement();
-        const created = await createAdvertisement(request, auth, data);
+        const created = await createAdvertisement(request, auth, data, photoPath);
         ids.push(created.id);
         return { ...data, id: created.id };
       },

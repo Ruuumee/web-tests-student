@@ -1,18 +1,25 @@
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { basename, extname } from 'node:path';
 
-const photoURL = new URL('../assets/test-photo-2.jpg', import.meta.url);
+const mimeTypes = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+};
 
 export function buildAdvertisement() {
   return {
     title: `QA lab ${Date.now()} ${randomUUID().slice(0, 8)}`,
-    description: 'Объявление для автотеста лабраторная №4',
+    description: 'Объявление для автотеста лабораторная №4',
     price: 1900,
     quantity: 2,
   };
 }
 
-export async function createAdvertisement(request, auth, data) {
+export async function createAdvertisement(request, auth, data, photoPath) {
   const res = await request.post('/api/v1/advertisement', {
     headers: { Authorization: `Bearer ${auth.token}` },
     multipart: {
@@ -21,9 +28,9 @@ export async function createAdvertisement(request, auth, data) {
       price: String(data.price),
       quantity: String(data.quantity),
       photos: {
-        name: 'test-photo.png',
-        mimeType: 'image/png',
-        buffer: await readFile(photoURL),
+        name: basename(photoPath),
+        mimeType: mimeTypes[extname(photoPath).toLowerCase()],
+        buffer: await readFile(photoPath),
       },
     },
   });

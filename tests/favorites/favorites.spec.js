@@ -1,8 +1,10 @@
+import { fileURLToPath } from 'node:url';
 import { test, expect } from '../../fixtures/ads.fixture.js';
 import { CatalogPage } from '../../pages/catalogPage.js';
 import { FavoritesPage } from '../../pages/favoritesPage.js';
 
-// Шаг подготовки, общий для нескольких тестов
+const photoPath = fileURLToPath(new URL('test-photo.jpg', import.meta.url));
+
 async function addFromCatalog(catalogPage, ad) {
   await catalogPage.open();
   await catalogPage.search(ad.title);
@@ -26,7 +28,7 @@ test('новое избранное пустое', async ({ page }) => {
 
 test('сердечко в каталоге добавляет объявление в избранное', async ({ page, ads }) => {
   // Arrange
-  const ad = await ads.create();
+  const ad = await ads.create(photoPath);
   const catalogPage = new CatalogPage(page);
   const favoritesPage = new FavoritesPage(page);
   await catalogPage.open();
@@ -46,7 +48,7 @@ test('сердечко в каталоге добавляет объявлени
 
 test('избранное сохраняется после обновления страницы', async ({ page, ads }) => {
   // Arrange
-  const ad = await ads.create();
+  const ad = await ads.create(photoPath);
   const favoritesPage = new FavoritesPage(page);
   await addFromCatalog(new CatalogPage(page), ad);
   await favoritesPage.open();
@@ -63,7 +65,7 @@ test('избранное сохраняется после обновления 
 
 test('сердечко в избранном удаляет объявление', async ({ page, ads }) => {
   // Arrange
-  const ad = await ads.create();
+  const ad = await ads.create(photoPath);
   const catalogPage = new CatalogPage(page);
   const favoritesPage = new FavoritesPage(page);
   await addFromCatalog(catalogPage, ad);
@@ -83,8 +85,8 @@ test('сердечко в избранном удаляет объявление
 
 test('поиск без совпадений не удаляет избранное', async ({ page, ads }) => {
   // Arrange
-  const first = await ads.create();
-  const second = await ads.create();
+  const first = await ads.create(photoPath);
+  const second = await ads.create(photoPath);
   const catalogPage = new CatalogPage(page);
   const favoritesPage = new FavoritesPage(page);
   await addFromCatalog(catalogPage, first);
