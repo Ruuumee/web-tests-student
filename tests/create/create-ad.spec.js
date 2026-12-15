@@ -7,7 +7,7 @@ import { CreateAdPage } from '../../pages/createAdPage.js';
 import { MainPage } from '../../pages/mainPage.js';
 import { MyAdsPage } from '../../pages/myAdsPage.js';
 
-const photoPath = fileURLToPath(new URL('../../assets/test-photo.png', import.meta.url));
+const photoPath = fileURLToPath(new URL('test-photo.jpg', import.meta.url));
 
 test('публикация: объявление есть в моих объявлениях, поиске и открывается', async ({ authedPage, ads }) => {
   // Arrange

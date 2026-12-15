@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
-const photoURL = new URL('../assets/test-photo.png', import.meta.url);
+const photoURL = new URL('../assets/test-photo-2.jpg', import.meta.url);
 
 export function buildAdvertisement() {
   return {
