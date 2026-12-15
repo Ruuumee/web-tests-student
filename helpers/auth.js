@@ -8,7 +8,6 @@ export async function login(request, credentials) {
   return res.json();
 }
 
-// Кладёт сессию в localStorage до загрузки страницы
 export async function applyAuthToLocalStorage(page, auth) {
   await page.addInitScript(({ token, user }) => {
     localStorage.setItem('auth_token', token);

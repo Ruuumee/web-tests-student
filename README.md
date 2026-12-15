@@ -83,3 +83,22 @@ git rev-parse HEAD
 - [Page Object — к практике по архитектуре](https://playwright.dev/docs/pom)
 - [Спецификация API Testboard — к лабораторной](https://testboard.avito.com/docs/swagger.json)
 - [Как сделать форк репозитория](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/fork-a-repo)
+
+## Лабораторная работа
+
+| Файл | Сценарии |
+| --- | --- |
+| `tests/create/create-ad.spec.js` | публикация (позитивный); пустая форма, цена выше максимума, количество выше максимума, гостевой доступ (негативные) |
+| `tests/favorites/favorites.spec.js` | пустое избранное, добавление, сохранение после обновления, удаление (позитивные); поиск без совпадений (негативный) |
+
+Для запуска нужен `.env` с `E2E_USER_EMAIL` и `E2E_USER_PASSWORD`. Объявления для тестов создаются через API и удаляются после каждого теста, в том числе упавшего.
+
+```bash
+npm ci
+npx playwright install chromium
+npx playwright test tests/create tests/favorites --repeat-each=3
+npx playwright test
+npx playwright show-report
+```
+
+Trace упавшего теста открывается из HTML-отчёта.
